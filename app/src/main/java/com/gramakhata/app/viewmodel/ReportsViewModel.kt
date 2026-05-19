@@ -10,6 +10,7 @@ import com.gramakhata.app.util.CurrencyUtils
 import com.gramakhata.app.util.DateUtils
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +25,7 @@ class ReportsViewModel @Inject constructor(
 ) : ViewModel() {
     private val selectedDay = MutableStateFlow(System.currentTimeMillis())
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     val report: StateFlow<DailyReport?> = selectedDay
         .flatMapLatest { day ->
             reportRepository.observeDailyReport(

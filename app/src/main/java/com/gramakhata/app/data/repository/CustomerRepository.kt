@@ -7,6 +7,7 @@ import com.gramakhata.app.domain.model.Customer
 import com.gramakhata.app.domain.model.CustomerWithBalance
 import com.gramakhata.app.domain.model.toDomain
 import com.gramakhata.app.domain.model.toEntity
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
@@ -33,6 +34,7 @@ class CustomerRepository @Inject constructor(
     fun observeCustomerById(customerId: Long): Flow<Customer?> =
         customerDao.observeCustomerById(customerId).map { it?.toDomain() }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     fun observeCustomersWithBalance(): Flow<List<CustomerWithBalance>> =
         customerDao.observeCustomers().flatMapLatest { customers ->
             if (customers.isEmpty()) {

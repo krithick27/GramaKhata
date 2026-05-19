@@ -41,7 +41,7 @@ fun ReportsScreen(viewModel: ReportsViewModel = hiltViewModel()) {
                 r.customerSummaries.forEach { summary ->
                     Text("${summary.customerName}: Credit ${CurrencyUtils.format(summary.creditTotal)}, Paid ${CurrencyUtils.format(summary.debitTotal)}")
                 }
-                LargeActionButton("Share Report") { viewModel.shareReport(r) }
+                LargeActionButton("Share Report", onClick = { viewModel.shareReport(r) })
             }
         }
     }

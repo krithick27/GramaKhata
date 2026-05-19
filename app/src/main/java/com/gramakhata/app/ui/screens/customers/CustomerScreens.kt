@@ -125,9 +125,9 @@ fun AddEditCustomerScreen(
                     state.id, state.name, state.phone, state.address, state.photoUri, 0, 0
                 )
             )
-            LargeActionButton("Choose Photo") {
+            LargeActionButton("Choose Photo", onClick = {
                 photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-            }
+            })
             OutlinedTextField(
                 value = state.name,
                 onValueChange = viewModel::onNameChange,
@@ -203,8 +203,8 @@ fun CustomerDetailScreen(
                 )
             }
             item { Text("Credit: ${CurrencyUtils.format(state.creditTotal)} | Paid: ${CurrencyUtils.format(state.debitTotal)}") }
-            item { LargeActionButton("Add Credit") { onAddTransaction(customer.id, TransactionType.CREDIT) } }
-            item { LargeActionButton("Payment Received") { onAddTransaction(customer.id, TransactionType.DEBIT) } }
+            item { LargeActionButton("Add Credit", onClick = { onAddTransaction(customer.id, TransactionType.CREDIT) }) }
+            item { LargeActionButton("Payment Received", onClick = { onAddTransaction(customer.id, TransactionType.DEBIT) }) }
             item { LargeActionButton("Send SMS Reminder", viewModel::sendSmsReminder) }
             item { LargeActionButton("Send WhatsApp Reminder", viewModel::sendWhatsAppReminder) }
             item { Text("Transaction History", style = androidx.compose.material3.MaterialTheme.typography.titleLarge) }

@@ -33,7 +33,7 @@ data class CustomerDetailUiState(
 @HiltViewModel
 class CustomerDetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    customerRepository: CustomerRepository,
+    private val customerRepository: CustomerRepository,
     transactionRepository: TransactionRepository,
     private val settingsDataStore: SettingsDataStore,
     private val reminderMessageUseCase: GenerateReminderMessageUseCase,

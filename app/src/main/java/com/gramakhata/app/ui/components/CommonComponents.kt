@@ -121,7 +121,10 @@ fun TransactionRow(transaction: LedgerTransaction) {
     val label = if (transaction.type == TransactionType.CREDIT) "Credit Given" else "Payment Received"
     val color = if (transaction.type == TransactionType.CREDIT) DueRed else SettledGreen
     Card(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
             Column {
                 Text(label, fontWeight = FontWeight.SemiBold, color = color)
                 transaction.note?.let { Text(it) }
